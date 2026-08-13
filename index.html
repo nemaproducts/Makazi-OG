@@ -3,15 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="description" content="ChumbaChap - Tanzania's #1 Real Estate Platform. Tafuta, kodisha, na uwekeze katika mali isiyohamishika kwa urahisi.">
-    <meta name="keywords" content="chumba, nyumba, apartment, real estate, Tanzania, Dar es Salaam, property, landlord, tenant, agent">
-    <meta name="author" content="ChumbaChap">
-    <title>MakaziOG - Pata Nyumba. Chumba. Apartment. Haraka na kwa Urahisi.</title>
+    <meta name="description" content="Makazi-OG - Tanzania's #1 Real Estate Platform. Tafuta, kodisha, na uwekeze katika mali isiyohamishika kwa urahisi.">
+    <meta name="keywords" content="makazi, nyumba, apartment, real estate, Tanzania, Dar es Salaam, property, landlord, tenant, agent">
+    <meta name="author" content="Makazi-OG">
+    <title>Makazi-OG - Pata Nyumba. Chumba. Apartment. Haraka na kwa Urahisi.</title>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <style>
         /* ============================================
-           CHUMBACHAP - COMPLETE RE DESIGN
+           MAKAZI-OG - COMPLETE RE DESIGN
            Version: 2.0.0
            ============================================ */
 
@@ -1407,11 +1407,11 @@
     HEADER
     ============================================ -->
     <header class="app-header" id="appHeader">
-        <a href="#" class="logo" onclick="navigateTo('home')" aria-label="ChumbaChap Home">
+        <a href="#" class="logo" onclick="navigateTo('home')" aria-label="Makazi-OG Home">
             <div class="logo-icon">
                 <i class="fas fa-home"></i>
             </div>
-            <span class="logo-text">ChumbaChap</span>
+            <span class="logo-text">Makazi-OG</span>
         </a>
         <div class="header-actions">
             <button class="header-btn" onclick="toggleTheme()" id="themeBtn" aria-label="Toggle theme">
@@ -1434,7 +1434,7 @@
             <div class="hero-section">
                 <div class="hero-content">
                     <h1>🏠 Tafuta Nyumba Yako</h1>
-                    <p class="subtitle">ChumbaChap - Jukwaa #1 la Mali Tanzania</p>
+                    <p class="subtitle">Makazi-OG - Jukwaa #1 la Mali Tanzania</p>
                     <div class="hero-stats">
                         <div class="stat-item">
                             <div class="number" id="statProperties">1,247+</div>
@@ -1664,8 +1664,8 @@
                 <div class="icon email"><i class="fas fa-envelope"></i></div>
                 <h3>Barua Pepe</h3>
                 <p>Tuma swali lako kwa barua pepe</p>
-                <div class="contact-value">info@chumbachap.com</div>
-                <button class="btn-contact primary" onclick="window.location.href='mailto:info@chumbachap.com'">
+                <div class="contact-value">info@makaziog.com</div>
+                <button class="btn-contact primary" onclick="window.location.href='mailto:info@makaziog.com'">
                     <i class="fas fa-envelope"></i> Tuma Barua Pepe
                 </button>
             </div>
@@ -1736,7 +1736,7 @@
     </script>
     <script>
         // ============================================================
-        // CHUMBACHAP - COMPLETE APPLICATION LOGIC
+        // MAKAZI-OG - COMPLETE APPLICATION LOGIC
         // Version: 2.0.0
         // ============================================================
 
@@ -1920,11 +1920,11 @@
         // ============================================================
         const AppState = {
             currentPage: 'home',
-            currentTheme: localStorage.getItem('chumbachap-theme') || 'light',
+            currentTheme: localStorage.getItem('makaziog-theme') || 'light',
             sortOrder: 'newest',
             currentFilter: 'all',
             searchQuery: '',
-            favorites: JSON.parse(localStorage.getItem('chumbachap-favorites') || '[]'),
+            favorites: JSON.parse(localStorage.getItem('makaziog-favorites') || '[]'),
             mapInstance: null,
             mapMarkers: [],
             currentMapView: 'all',
@@ -2180,7 +2180,7 @@
                 return;
             }
 
-            const msg = `Habari ChumbaChap 👋,
+            const msg = `Habari Makazi-OG 👋,
 
 Nimeona chumba hiki kwenye jukwaa lako:
 
@@ -2188,7 +2188,7 @@ Nimeona chumba hiki kwenye jukwaa lako:
 📍 ${l.location}
 💰 TZS ${l.price.toLocaleString()}/mwezi
 🛏️ Vyumba: ${l.bedrooms} | 🛁 Bafu: ${l.bathrooms}
-🔗 https://chumbachap.com/property/${l.id}
+🔗 https://makaziog.com/property/${l.id}
 
 Naomba maelezo zaidi kuhusu upatikanaji na namna ya kukiona.
 
@@ -2214,7 +2214,7 @@ Asante!`;
                 AppState.favorites.push(id);
                 showToast('❤️ Imeongezwa kwenye favorites', 'success');
             }
-            localStorage.setItem('chumbachap-favorites', JSON.stringify(AppState.favorites));
+            localStorage.setItem('makaziog-favorites', JSON.stringify(AppState.favorites));
             renderHomeListings();
             renderAllListings();
         }
@@ -2538,7 +2538,7 @@ Asante!`;
                 document.getElementById('themeIcon').className = 'fas fa-moon';
             }
 
-            localStorage.setItem('chumbachap-theme', newTheme);
+            localStorage.setItem('makaziog-theme', newTheme);
             AppState.currentTheme = newTheme;
         }
 
@@ -2603,7 +2603,7 @@ Asante!`;
             });
 
             // 12.7 Log startup
-            console.log('🏠 ChumbaChap v2.0.0 - Tanzania\'s Real Estate Super App');
+            console.log('🏠 Makazi-OG v2.0.0 - Tanzania\'s Real Estate Super App');
             console.log(`📊 ${LISTINGS.length} properties loaded`);
             console.log(`❤️ ${AppState.favorites.length} favorites saved`);
 
@@ -2627,7 +2627,7 @@ Asante!`;
                 // navigator.serviceWorker.register('/sw.js');
             }
 
-            console.log('✅ ChumbaChap initialized successfully');
+            console.log('✅ Makazi-OG initialized successfully');
         });
 
         // ============================================================
