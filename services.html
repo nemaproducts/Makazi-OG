@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Huduma — Makazi-OG</title>
+    <meta name="description" content="Huduma zote unazohitaji kwa uhamiaji wako — kuhamisha, usafi, samani, mawasiliano, uchoraji, usalama.">
+    <meta name="robots" content="index, follow">
+
+    <link rel="icon" type="image/png" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏠</text></svg>">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        :root {
+            --primary: #1a73e8; --primary-dark: #1557b0; --primary-light: #4d8cf7;
+            --secondary: #f59e0b; --success: #10b981; --danger: #ef4444;
+            --whatsapp: #25D366; --white: #ffffff;
+            --gray-50: #f8fafc; --gray-100: #f1f5f9; --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1; --gray-400: #94a3b8; --gray-500: #64748b;
+            --gray-600: #475569; --gray-700: #334155; --gray-800: #1e293b;
+            --gray-900: #0f172a;
+            --bg-primary: var(--gray-50); --bg-secondary: var(--white);
+            --text-primary: var(--gray-900); --text-secondary: var(--gray-700);
+            --text-muted: var(--gray-500); --border-color: var(--gray-200);
+            --border-radius-sm: 8px; --border-radius-md: 12px;
+            --border-radius-lg: 16px; --border-radius-xl: 24px;
+            --border-radius-full: 9999px;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            --nav-height: 72px; --header-height: 64px;
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
+            --transition-fast: 0.15s ease; --transition-base: 0.25s ease;
+            --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #0f172a; --bg-secondary: #1e293b;
+            --text-primary: #f1f5f9; --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8; --border-color: #334155;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.4);
+        }
+
+        html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+
+        body {
+            font-family: var(--font-family);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            padding-bottom: calc(var(--nav-height) + var(--safe-bottom) + 24px);
+            transition: background var(--transition-base), color var(--transition-base);
+            overflow-x: hidden; line-height: 1.6;
+        }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-primary); }
+        ::-webkit-scrollbar-thumb { background: var(--gray-300); border-radius: var(--border-radius-full); }
+
+        .container { max-width: 480px; margin: 0 auto; padding: 0 16px; }
+        @media (min-width: 600px) { .container { max-width: 600px; } }
+        @media (min-width: 900px) { .container { max-width: 900px; } }
+
+        /* HEADER */
+        .app-header {
+            position: sticky; top: 0; z-index: 100;
+            background: var(--bg-secondary);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 0 16px; height: var(--header-height);
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .app-header .logo {
+            display: flex; align-items: center; gap: 10px;
+            font-size: 1.3rem; font-weight: 800;
+            color: var(--primary); text-decoration: none;
+        }
+        .app-header .logo .logo-icon {
+            width: 36px; height: 36px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: var(--border-radius-sm);
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-size: 1.2rem;
+        }
+        .app-header .logo .logo-text {
+            font-size: 1.2rem; font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .header-actions { display: flex; align-items: center; gap: 8px; }
+        .header-btn {
+            width: 40px; height: 40px; border-radius: 50%;
+            border: 1px solid var(--border-color);
+            background: var(--bg-secondary); color: var(--text-primary);
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; transition: all var(--transition-fast); font-size: 1rem;
+        }
+        .header-btn:hover { background: var(--primary); color: white; border-color: var(--primary); }
+
+        /* PAGE HERO */
+        .page-hero { padding: 24px 0 16px; text-align: center; }
+        .page-hero h1 { font-size: 1.5rem; font-weight: 800; margin-bottom: 4px; }
+        .page-hero p { color: var(--text-muted); font-size: 0.9rem; }
+
+        /* SERVICES GRID */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin: 16px 0;
+        }
+        @media (min-width: 600px) {
+            .services-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+        .service-card {
+            background: var(--bg-secondary);
+            border-radius: var(--border-radius-md);
+            padding: 20px 16px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition-fast);
+            cursor: pointer;
+        }
+        .service-card:active { transform: scale(0.96); }
+        .service-card:hover { border-color: var(--primary); transform: translateY(-2px); }
+        .service-card .icon {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+        .service-card h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .service-card p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+        .btn-service {
+            padding: 6px 20px;
+            border: none;
+            border-radius: var(--border-radius-full);
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            font-family: var(--font-family);
+        }
+        .btn-service:active { transform: scale(0.95); }
+
+        /* MODAL */
+        .modal-overlay {
+            display: none;
+            position: fixed; inset: 0; z-index: 300;
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(8px);
+            justify-content: center;
+            align-items: flex-end;
+            animation: fadeIn 0.3s ease;
+        }
+        .modal-overlay.open { display: flex; }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .modal-sheet {
+            background: var(--bg-secondary);
+            border-radius: var(--border-radius-xl) var(--border-radius-xl) 0 0;
+            width: 100%;
+            max-width: 480px;
+            max-height: 85vh;
+            padding: 16px 20px 30px;
+            overflow-y: auto;
+            animation: slideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        @keyframes slideUp {
+            from { transform: translateY(60px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .modal-sheet .handle {
+            width: 40px; height: 4px;
+            background: var(--gray-300);
+            border-radius: var(--border-radius-full);
+            margin: 0 auto 16px;
+        }
+        .modal-sheet .modal-header {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 16px;
+        }
+        .modal-sheet .modal-header h3 {
+            font-size: 1.15rem; font-weight: 700;
+        }
+        .modal-sheet .modal-header .close-btn {
+            width: 36px; height: 36px; border-radius: 50%;
+            border: none; background: var(--bg-primary);
+            color: var(--text-primary); font-size: 1.2rem;
+            cursor: pointer; display: flex;
+            align-items: center; justify-content: center;
+        }
+        .modal-sheet .modal-body {
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+        .modal-sheet .modal-body p { margin-bottom: 12px; }
+        .modal-sheet .modal-body .btn-wa {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: var(--border-radius-md);
+            background: var(--whatsapp);
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 16px;
+            font-family: var(--font-family);
+        }
+
+        /* BOTTOM NAV */
+        .bottom-nav {
+            position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+            background: var(--bg-secondary);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid var(--border-color);
+            display: flex; justify-content: space-around; align-items: center;
+            height: calc(var(--nav-height) + var(--safe-bottom));
+            padding-bottom: var(--safe-bottom);
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.06);
+        }
+        @media (min-width: 600px) {
+            .bottom-nav {
+                max-width: 480px; left: 50%; transform: translateX(-50%);
+                border-radius: var(--border-radius-lg) var(--border-radius-lg) 0 0;
+            }
+        }
+        .nav-item {
+            display: flex; flex-direction: column; align-items: center; gap: 2px;
+            background: none; border: none; color: var(--text-muted);
+            font-size: 0.6rem; font-weight: 500; cursor: pointer;
+            padding: 4px 12px; transition: all var(--transition-fast);
+            font-family: var(--font-family); text-decoration: none; min-width: 56px;
+        }
+        .nav-item .nav-icon { font-size: 1.3rem; transition: all var(--transition-fast); }
+        .nav-item .nav-label { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.3px; }
+        .nav-item.active { color: var(--primary); }
+        .nav-item.active .nav-icon { transform: translateY(-3px); }
+
+        /* FOOTER */
+        footer {
+            background: var(--gray-900); color: white;
+            padding: 40px 16px 20px; margin-top: 30px;
+            border-radius: var(--border-radius-lg) var(--border-radius-lg) 0 0;
+        }
+        [data-theme="dark"] footer { background: #060a08; }
+        .footer-content { max-width: 480px; margin: 0 auto; }
+        .footer-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+        .footer-brand .logo-icon {
+            width: 36px; height: 36px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: var(--border-radius-sm);
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-size: 1.2rem;
+        }
+        .footer-brand h3 { font-size: 1.1rem; font-weight: 700; }
+        .footer-brand p { font-size: 0.8rem; opacity: 0.7; }
+        .footer-links { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 20px 0; }
+        .footer-col h4 { font-size: 0.85rem; margin-bottom: 10px; opacity: 0.9; }
+        .footer-col ul { list-style: none; }
+        .footer-col li { margin-bottom: 8px; }
+        .footer-col a { color: #c6cfc8; text-decoration: none; font-size: 0.85rem; }
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 16px; margin-top: 20px;
+            text-align: center; font-size: 0.8rem; opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="app-header">
+    <a href="index.html" class="logo">
+        <div class="logo-icon"><i class="fas fa-home"></i></div>
+        <span class="logo-text">Makazi-OG</span>
+    </a>
+    <div class="header-actions">
+        <button class="header-btn" onclick="toggleTheme()" id="themeBtn" aria-label="Toggle theme">
+            <i class="fas fa-moon" id="themeIcon"></i>
+        </button>
+    </div>
+</header>
+
+<!-- MAIN -->
+<main class="container">
+
+    <div class="page-hero">
+        <h1>🛠️ Huduma Zetu</h1>
+        <p>Huduma zote unazohitaji kwa uhamiaji wako</p>
+    </div>
+
+    <div class="services-grid">
+        <div class="service-card" onclick="showService('moving')">
+            <div class="icon"><i class="fas fa-truck-moving"></i></div>
+            <h4>Kuhamisha</h4>
+            <p>Gari na wafanyakazi</p>
+            <button class="btn-service">Angalia</button>
+        </div>
+        <div class="service-card" onclick="showService('cleaning')">
+            <div class="icon"><i class="fas fa-broom"></i></div>
+            <h4>Usafi wa Nyumba</h4>
+            <p>Kabla na baada</p>
+            <button class="btn-service">Angalia</button>
+        </div>
+        <div class="service-card" onclick="showService('furniture')">
+            <div class="icon"><i class="fas fa-couch"></i></div>
+            <h4>Kukodisha Samani</h4>
+            <p>Vitanda, kabati</p>
+            <button class="btn-service">Angalia</button>
+        </div>
+        <div class="service-card" onclick="showService('utilities')">
+            <div class="icon"><i class="fas fa-wifi"></i></div>
+            <h4>Mawasiliano</h4>
+            <p>Wi-Fi, umeme, maji</p>
+            <button class="btn-service">Angalia</button>
+        </div>
+        <div class="service-card" onclick="showService('painting')">
+            <div class="icon"><i class="fas fa-paint-roller"></i></div>
+            <h4>Uchoraji</h4>
+            <p>Rangi na mapambo</p>
+            <button class="btn-service">Angalia</button>
+        </div>
+        <div class="service-card" onclick="showService('security')">
+            <div class="icon"><i class="fas fa-shield-alt"></i></div>
+            <h4>Usalama</h4>
+            <p>Milango, kamera</p>
+            <button class="btn-service">Angalia</button>
+        </div>
+    </div>
+
+</main>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+    <div class="modal-sheet">
+        <div class="handle"></div>
+        <div class="modal-header">
+            <h3 id="modalTitle">Huduma</h3>
+            <button class="close-btn" onclick="closeModal()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body" id="modalBody"></div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-content">
+        <div class="footer-brand">
+            <div class="logo-icon"><i class="fas fa-home"></i></div>
+            <div>
+                <h3>Makazi-OG</h3>
+                <p>Nyumba kwa Urahisi</p>
+            </div>
+        </div>
+        <div class="footer-links">
+            <div class="footer-col">
+                <h4>Gundua</h4>
+                <ul>
+                    <li><a href="index.html">Nyumbani</a></li>
+                    <li><a href="listings.html">Vyumba</a></li>
+                    <li><a href="map.html">Ramani</a></li>
+                    <li><a href="services.html">Huduma</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Mawasiliano</h4>
+                <ul>
+                    <li><a href="contact.html">Wasiliana</a></li>
+                    <li><a href="https://wa.me/255610222824" target="_blank">WhatsApp</a></li>
+                    <li><a href="tel:+255610222824">Piga Simu</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Makazi-OG. Haki zote zimehifadhiwa.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+    <a href="index.html" class="nav-item">
+        <span class="nav-icon"><i class="fas fa-home"></i></span>
+        <span class="nav-label">Nyumbani</span>
+    </a>
+    <a href="listings.html" class="nav-item">
+        <span class="nav-icon"><i class="fas fa-building"></i></span>
+        <span class="nav-label">Vyumba</span>
+    </a>
+    <a href="map.html" class="nav-item">
+        <span class="nav-icon"><i class="fas fa-map"></i></span>
+        <span class="nav-label">Ramani</span>
+    </a>
+    <a href="services.html" class="nav-item active">
+        <span class="nav-icon"><i class="fas fa-tools"></i></span>
+        <span class="nav-label">Huduma</span>
+    </a>
+    <a href="contact.html" class="nav-item">
+        <span class="nav-icon"><i class="fas fa-headset"></i></span>
+        <span class="nav-label">Wasiliana</span>
+    </a>
+</nav>
+
+<script>
+    // ══════════════════════════════════════════════════════════════
+    // SERVICES DATA
+    // ══════════════════════════════════════════════════════════════
+    const SERVICES = {
+        moving: {
+            title: '🚚 Huduma za Kuhamisha',
+            desc: `Gari kubwa (TZS 80,000 - 150,000) · Gari ndogo (TZS 40,000 - 70,000) · Wafanyakazi (TZS 20,000 kila mmoja)<br><br>✅ Bima ya mizigo · ✅ Wafanyakazi wenye uzoefu · ✅ Vifaa vya kuhamishia`
+        },
+        cleaning: {
+            title: '🧹 Huduma za Usafi',
+            desc: `Nyumba nzima (TZS 30,000 - 80,000) · Vyumba vya kulala (TZS 15,000 - 30,000) · Jikoni/Bafu (TZS 10,000 - 20,000)<br><br>✅ Kemikali za kisasa · ✅ Wataalamu · ✅ Uhakikisho wa ubora`
+        },
+        furniture: {
+            title: '🛋️ Kukodisha Samani',
+            desc: `Kitanda na godoro (TZS 30,000/mwezi) · Kabati (TZS 20,000/mwezi) · Meza na viti (TZS 25,000/mwezi)<br><br>✅ Samani mpya · ✅ Uwasilishaji · ✅ Urekebishaji bure`
+        },
+        utilities: {
+            title: '📶 Huduma za Mawasiliano',
+            desc: `Wi-Fi ya haraka · Umeme wa kudumu · Maji safi<br><br>✅ Ufungaji bure · ✅ Usaidizi 24/7 · ✅ Bei nafuu`
+        },
+        painting: {
+            title: '🎨 Huduma za Uchoraji',
+            desc: `Chumba kimoja (TZS 50,000) · Vyumba viwili (TZS 80,000) · Nyumba nzima (TZS 150,000)<br><br>✅ Rangi bora · ✅ Wataalamu · ✅ Kazi ya haraka`
+        },
+        security: {
+            title: '🔒 Huduma za Usalama',
+            desc: `Milango ya usalama · Kamera za CCTV · Walinzi 24/7<br><br>✅ Ufungaji · ✅ Uhakikisho · ✅ Bei nafuu`
+        }
+    };
+
+    // ══════════════════════════════════════════════════════════════
+    // SHOW SERVICE
+    // ══════════════════════════════════════════════════════════════
+    function showService(type) {
+        const s = SERVICES[type] || { title: 'Huduma', desc: 'Wasiliana nasi kwa maelezo zaidi.' };
+
+        document.getElementById('modalTitle').textContent = s.title;
+        document.getElementById('modalBody').innerHTML = `
+            <p>${s.desc}</p>
+            <button class="btn-wa" onclick="window.open('https://wa.me/255610222824?text=${encodeURIComponent('Habari Makazi-OG, nahitaji huduma ya ' + s.title)}','_blank')">
+                <i class="fab fa-whatsapp"></i> Wasiliana Sasa
+            </button>
+        `;
+
+        document.getElementById('modalOverlay').classList.add('open');
+    }
+
+    function closeModal() {
+        document.getElementById('modalOverlay').classList.remove('open');
+    }
+
+    // Close on backdrop click
+    document.getElementById('modalOverlay').addEventListener('click', function(e) {
+        if (e.target === this) closeModal();
+    });
+
+    // Close on escape
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') closeModal();
+    });
+
+    // ══════════════════════════════════════════════════════════════
+    // THEME
+    // ══════════════════════════════════════════════════════════════
+    function toggleTheme() {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        const newTheme = isDark ? 'light' : 'dark';
+        if (newTheme === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            document.getElementById('themeIcon').className = 'fas fa-sun';
+        } else {
+            document.documentElement.removeAttribute('data-theme');
+            document.getElementById('themeIcon').className = 'fas fa-moon';
+        }
+        localStorage.setItem('makaziog-theme', newTheme);
+    }
+
+    // ══════════════════════════════════════════════════════════════
+    // INIT
+    // ══════════════════════════════════════════════════════════════
+    document.addEventListener('DOMContentLoaded', function() {
+        const savedTheme = localStorage.getItem('makaziog-theme') || 'light';
+        if (savedTheme === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            document.getElementById('themeIcon').className = 'fas fa-sun';
+        }
+        console.log('🛠️ Makazi-OG services.html loaded');
+    });
+</script>
+</body>
+</html>
